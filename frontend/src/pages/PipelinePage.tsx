@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useUser } from '../context/UserContext';
 import { InteractiveCandlestickChart } from '../components/charts/InteractiveCandlestickChart';
+import { AITradeCopilot } from '../components/ai/AITradeCopilot';
 import {
   GitBranch,
   Timer,
@@ -198,7 +199,13 @@ export const PipelinePage: React.FC = () => {
       const res = await fetch(`/api/pipeline/timemachine/run?user=${encodeURIComponent(activeUser)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ replays })
+        body: JSON.stringify({
+          symbol: pipelineSymbol,
+          entry_price: planResult?.entry || entryPrice,
+          stop_price: planResult?.stop,
+          target_price: planResult?.target,
+          replays
+        })
       });
       if (res.ok) {
         data = await res.json();
@@ -401,6 +408,27 @@ export const PipelinePage: React.FC = () => {
           if (!planResult) {
             setEntryPrice(p);
           }
+        }}
+      />
+
+      {/* Gemini AI Trade Copilot */}
+      <AITradeCopilot
+        symbol={pipelineSymbol}
+        setupType={setupType}
+        config={config}
+        onApplyLevels={(aiEntry, aiStop, aiTarget) => {
+          setEntryPrice(aiEntry);
+          const riskDist = Math.max(0.01, Math.abs(aiEntry - aiStop));
+          const rr = Math.round((Math.abs(aiTarget - aiEntry) / riskDist) * 100) / 100;
+          setPlanResult({
+            symbol: pipelineSymbol,
+            entry: aiEntry,
+            stop: aiStop,
+            target: aiTarget,
+            rr,
+            risk_amount: Math.round(riskDist * 100) / 100
+          });
+          setCurrentStep(3);
         }}
       />
 

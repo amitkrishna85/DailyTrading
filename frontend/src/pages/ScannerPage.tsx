@@ -282,10 +282,12 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({ onNavigate }) => {
                         </span>
                       </td>
                       <td className="py-3 px-3 text-slate-200 font-bold">₹{price}</td>
-                      <td className={`py-3 px-3 font-semibold ${String(chg).startsWith('+') ? 'text-emerald-400' : 'text-slate-400'}`}>
+                      <td className={`py-3 px-3 font-semibold ${
+                        String(chg).startsWith('+') ? 'text-emerald-400' : String(chg).startsWith('-') ? 'text-rose-400' : 'text-slate-400'
+                      }`}>
                         {chg}
                       </td>
-                      <td className="py-3 px-3 text-slate-400">{hit.volume?.toLocaleString() || '--'}</td>
+                      <td className="py-3 px-3 text-slate-400">{hit.volume?.toLocaleString('en-IN') || '--'}</td>
                       <td className="py-3 px-3 text-right">
                         <button
                           onClick={() => handleSelectTicker(ticker)}

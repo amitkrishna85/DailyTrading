@@ -10,6 +10,7 @@ from backend.routers import (
     analyst_router,
     auth_router,
     charts_router,
+    ai_router,
 )
 from backend.services import user_manager
 
@@ -53,6 +54,7 @@ app.include_router(alerts_router.router)
 app.include_router(analyst_router.router)
 app.include_router(auth_router.router)
 app.include_router(charts_router.router)
+app.include_router(ai_router.router)
 
 if __name__ == "__main__":
     import uvicorn

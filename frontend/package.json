@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "clsx": "^2.1.1",
     "lightweight-charts": "^4.2.1",
     "lucide-react": "^0.395.0",
@@ -28,4 +29,3 @@
     "vite": "^5.3.1"
   }
 }
-
